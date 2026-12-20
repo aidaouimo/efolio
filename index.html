@@ -5,20 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohamed Aidaoui — Ingénieur Informatique</title>
 <meta name="description" content="Portfolio de Mohamed Aidaoui, ingénieur informatique : Java, Angular, SQL/Oracle, support applicatif N2. BNP Paribas Cardif.">
+<meta name="theme-color" content="#0a0a0f">
 <meta property="og:title" content="Mohamed Aidaoui — Ingénieur Informatique">
 <meta property="og:description" content="Full Stack Java/Angular/SQL · Support applicatif N2 · Paris">
 <meta property="og:type" content="website">
+<meta property="og:image" content="linkedin%20pic/choisie.png">
+<meta property="og:image:alt" content="Portrait de Mohamed Aidaoui">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mohamed Aidaoui — Ingénieur Informatique">
+<meta name="twitter:description" content="Full Stack Java/Angular/SQL · Support applicatif N2 · Paris">
+<meta name="twitter:image" content="linkedin%20pic/choisie.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mohamed Aidaoui","jobTitle":"Ingénieur Informatique","image":"linkedin%20pic/choisie.png","email":"mailto:aidaoui31@gmail.com","telephone":"+33767062082","address":{"@type":"PostalAddress","addressLocality":"Paris","addressCountry":"FR"},"worksFor":{"@type":"Organization","name":"BNP Paribas Cardif"},"sameAs":["https://linkedin.com/in/mohamed-aidaoui","https://github.com/aidaouimo"],"knowsAbout":["Java","Angular","SQL","Oracle","Spring Boot","Support applicatif N2"]}
+</script>
 <style>
-:root{--bg:#0a0a0f;--surface:#111118;--border:rgba(255,255,255,.07);--accent:#4fffb0;--accent2:#ff6b35;--text:#e8e8f0;--muted:#9a9ab0;--card:#14141e}
+:root{--bg:#0a0a0f;--surface:#111118;--border:rgba(255,255,255,.07);--accent:#4fffb0;--accent2:#ff6b35;--text:#e8e8f0;--muted:#b8b8cc;--card:#14141e}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
 body{font-family:'DM Mono',monospace;background:var(--bg);color:var(--text);overflow-x:hidden}
 @media (hover:hover) and (pointer:fine){body,.btn-primary{cursor:none}}
 a:focus-visible,button:focus-visible,.doc-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip-link{position:fixed;top:-100px;left:1rem;z-index:10000;background:var(--accent);color:#0a0a0f;padding:.7rem 1rem;text-decoration:none;font-size:.8rem}
+.skip-link:focus{top:1rem}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:10001}
 .cursor,.cursor-ring{position:fixed;border-radius:50%;pointer-events:none;display:none}
 @media (hover:hover) and (pointer:fine){.cursor,.cursor-ring{display:block}}
 .cursor{width:10px;height:10px;background:var(--accent);z-index:9999;transition:transform .15s;mix-blend-mode:screen}
@@ -28,30 +41,38 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.03em}
 .nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--accent)}
+.nav-links a{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;padding-bottom:.25rem;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-links a.active{border-bottom-color:var(--accent)}
 .nav-tag{font-size:.66rem;color:var(--accent);border:1px solid rgba(79,255,176,.3);padding:.3rem .8rem;letter-spacing:.06em;white-space:nowrap}
 .burger{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:1.1rem;padding:.2rem .6rem;cursor:pointer}
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;z-index:1;overflow:hidden}
+.hero-layout{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);align-items:center;gap:3.5rem;width:100%;max-width:1400px;margin:0 auto}
+.hero-photo{justify-self:center;animation:fadeUp .8s .5s both}
+.hero-photo img{display:block;width:min(380px,78vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(79,255,176,.65);box-shadow:0 0 0 10px rgba(79,255,176,.06),0 24px 70px rgba(79,255,176,.18),0 18px 50px rgba(255,107,53,.14);background:var(--card)}
 .hero-glow,.hero-glow2{position:absolute;border-radius:50%;pointer-events:none;animation:pulse 6s ease-in-out infinite}
 .hero-glow{width:600px;height:600px;background:radial-gradient(circle,rgba(79,255,176,.08),transparent 70%);top:10%;left:-100px}
 .hero-glow2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,53,.06),transparent 70%);bottom:10%;right:5%;animation-direction:reverse}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.7}}
 .hero-eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
 .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
-.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.2rem,10vw,9rem);line-height:.9;letter-spacing:-.04em;margin-bottom:1rem}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.2rem,7.5vw,7rem);line-height:.9;letter-spacing:-.04em;margin-bottom:1rem}
 .hero-name .outline{-webkit-text-stroke:1px rgba(255,255,255,.25);color:transparent}
 .hero-title{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,3vw,1.9rem);font-weight:500;color:var(--muted);margin-bottom:2rem}
 .hero-title span{color:var(--accent2);font-style:italic}
 .hero-desc{max-width:560px;font-size:.85rem;line-height:1.8;color:var(--muted);margin-bottom:3rem}
 .hero-actions{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
-.hero>*:not(.hero-glow):not(.hero-glow2){animation:fadeUp .8s both}
+.hero-text>*{animation:fadeUp .8s both}
 .hero-name{animation-delay:.15s!important}.hero-title{animation-delay:.3s!important}.hero-desc{animation-delay:.45s!important}.hero-actions{animation-delay:.6s!important}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .btn-primary{font-family:inherit;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#0a0a0f;padding:.9rem 2rem;border:none;text-decoration:none;font-weight:500;transition:transform .2s,box-shadow .2s;display:inline-block}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,255,176,.3)}
 .btn-secondary{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
 .btn-secondary:hover{color:var(--text)}
+.stats{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem;max-width:760px}
+.stat{border:1px solid var(--border);background:rgba(20,20,30,.75);padding:1rem 1.2rem;min-width:160px}
+.stat strong{display:block;font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--accent)}
+.stat span{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 section{position:relative;z-index:1;padding:6rem 4rem}
 .section-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;display:flex;align-items:center;gap:.8rem}
 .section-label::after{content:'';height:1px;width:30px;background:var(--accent)}
@@ -60,6 +81,8 @@ section{position:relative;z-index:1;padding:6rem 4rem}
 .divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:0 4rem;position:relative;z-index:1}
 .about{max-width:720px;font-size:.88rem;line-height:1.9;color:var(--muted)}
 .about p+p{margin-top:1.2rem}
+.banner{margin-top:3rem;max-width:1150px}
+.banner img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:6px;background:#0a1230}
 .skills-grid,.edu-grid,.projects-grid,.docs-grid{display:grid;gap:1.5rem}
 .skills-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--border)}
 .edu-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
@@ -74,8 +97,9 @@ section{position:relative;z-index:1;padding:6rem 4rem}
 .timeline{position:relative;padding-left:2rem}
 .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
 .timeline-item{position:relative;margin-bottom:3.5rem;padding-left:2.5rem}
-.js .timeline-item{opacity:0;transform:translateX(-20px);transition:opacity .6s,transform .6s}
-.js .timeline-item.visible{opacity:1;transform:none}
+.js .timeline-item,.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .timeline-item{transform:translateX(-20px)}
+.js .timeline-item.visible,.js .reveal.visible{opacity:1;transform:none}
 .timeline-dot{position:absolute;left:-2.57rem;top:6px;width:10px;height:10px;border:2px solid var(--accent);background:var(--bg);border-radius:50%}
 .timeline-date{font-size:.68rem;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem;text-transform:uppercase}
 .timeline-company{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.25rem}
@@ -90,6 +114,10 @@ section{position:relative;z-index:1;padding:6rem 4rem}
 .edu-year{font-size:.65rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:.8rem}
 .edu-school{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
 .edu-degree{font-size:.78rem;color:var(--muted);line-height:1.6}
+.project-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:-1rem 0 2rem}
+.filter-btn{font-family:inherit;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--border);padding:.55rem 1rem;cursor:pointer}
+.filter-btn:hover,.filter-btn[aria-pressed="true"]{color:#0a0a0f;background:var(--accent);border-color:var(--accent)}
+.project-card[hidden]{display:none}
 .project-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
 .project-icon{color:var(--muted)}
 .project-link-btn{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border:1px solid rgba(79,255,176,.25);padding:.3rem .7rem}
@@ -104,6 +132,7 @@ section{position:relative;z-index:1;padding:6rem 4rem}
 .doc-type{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
 .doc-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.3rem}
 .doc-meta{font-size:.72rem;color:var(--muted)}
+.doc-logo{display:block;height:36px;width:auto;background:#fff;padding:.3rem .6rem;border-radius:4px;object-fit:contain;margin-bottom:1rem}
 .doc-action{position:absolute;bottom:1.2rem;right:1.5rem;font-size:.68rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .doc-card:hover .doc-action{color:var(--accent)}
 .doc-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:2rem}
@@ -119,29 +148,45 @@ section{position:relative;z-index:1;padding:6rem 4rem}
 .cert-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.5rem;background:var(--card);border:1px solid var(--border);font-size:.78rem;transition:border-color .3s,color .3s}
 .cert-item:hover{border-color:rgba(79,255,176,.4);color:var(--accent)}
 .cert-item::before{content:'✦';color:var(--accent);font-size:.6rem}
+.cert-item.has-logo::before{content:none}
+.cert-logo{height:36px;width:auto;max-width:120px;background:#fff;padding:.25rem .5rem;border-radius:4px;object-fit:contain;flex:none}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:44px;padding:.25rem .6rem;border-radius:4px;background:#fff;color:#0a0a0f;font-family:'Syne',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.02em;flex:none}
+.logo-badge.psc1{color:#c8102e}
+.company-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.25rem}
+.company-head .timeline-company{margin-bottom:0}
+.company-logo{height:40px;width:auto;max-width:180px;background:#fff;padding:.35rem .6rem;border-radius:4px;object-fit:contain}
+.edu-logos{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.edu-logo{height:44px;width:auto;max-width:190px;background:#fff;padding:.35rem .6rem;border-radius:4px;object-fit:contain}
+.edu-logos .logo-badge{height:44px;min-width:64px;font-size:1rem}
 .contact-section{text-align:center;padding:8rem 4rem}
 .contact-section .section-label{justify-content:center}
 .contact-section .section-label::after{display:none}
 .contact-section .section-title{font-size:clamp(2.5rem,6vw,5rem)}
 .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;margin-top:3rem}
-.contact-link{color:var(--muted);text-decoration:none;font-size:.8rem;padding:.8rem 1.5rem;border:1px solid var(--border);transition:all .3s}
+.contact-link{color:var(--muted);text-decoration:none;font-size:.8rem;padding:.8rem 1.5rem;border:1px solid var(--border);transition:all .3s;background:none;font-family:inherit;cursor:pointer}
 .contact-link:hover{color:var(--accent);border-color:rgba(79,255,176,.4);background:rgba(79,255,176,.04)}
+.copy-feedback{display:block;min-height:1.4em;margin-top:1rem;font-size:.75rem;color:var(--accent)}
 footer{border-top:1px solid var(--border);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;position:relative;z-index:1;font-size:.68rem;color:var(--muted)}
+.to-top{position:fixed;right:1.25rem;bottom:1.25rem;z-index:200;width:44px;height:44px;border:1px solid rgba(79,255,176,.4);background:rgba(17,17,24,.92);color:var(--accent);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
 @media (max-width:900px){
 nav{padding:1rem 1.5rem}.nav-tag{display:none}.burger{display:block}
 .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--border)}
 .nav-links.open{display:flex}.nav-links a{display:block;padding:1rem 1.5rem}
 section{padding:4rem 1.5rem}.hero{padding:7rem 1.5rem 4rem}.divider{margin:0 1.5rem}
+.hero-layout{grid-template-columns:1fr;gap:2.5rem}.hero-photo{order:-1;justify-self:start}.hero-photo img{width:min(220px,60vw)}
 footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{padding:5rem 1.5rem}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .timeline-item,.js .reveal{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-<nav>
+<nav aria-label="Navigation principale">
   <div class="nav-logo">M<span>.</span>Aidaoui</div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">À propos</a></li>
@@ -153,11 +198,14 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-tag">Ingénieur en informatique · BNP Paribas Cardif</div>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 </nav>
 
+<main id="main">
 <header class="hero">
   <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="hero-layout">
+  <div class="hero-text">
   <div class="hero-eyebrow">Ingénieur Informatique · Paris, France</div>
   <h1 class="hero-name">Aidaoui<br><span class="outline">Mohamed</span></h1>
   <div class="hero-title">Full Stack Java / Angular / SQL &amp; <span>Support Applicatif N2</span></div>
@@ -166,6 +214,16 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
     <a href="#contact" class="btn-primary">Me contacter</a>
     <a href="#experience" class="btn-secondary">Voir mon parcours →</a>
   </div>
+  <div class="stats" aria-label="Quelques repères">
+    <div class="stat"><strong>2023</strong><span>Depuis chez BNP Paribas Cardif</span></div>
+    <div class="stat"><strong>815</strong><span>Score TOEIC · B2</span></div>
+    <div class="stat"><strong>8</strong><span>Projets présentés</span></div>
+  </div>
+  </div>
+  <figure class="hero-photo">
+    <img src="linkedin%20pic/choisie.png" alt="Portrait de Mohamed Aidaoui, ingénieur informatique" width="800" height="800" decoding="async" fetchpriority="high">
+  </figure>
+  </div>
 </header>
 
 <div class="divider"></div>
@@ -173,7 +231,7 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
 <section id="about">
   <div class="section-label">À propos</div>
   <h2 class="section-title">Profil</h2>
-  <div class="about">
+  <div class="about reveal">
     <p>Curieux, rigoureux et toujours motivé à apprendre, je suis ingénieur informatique avec une expérience en développement applicatif, support technique et analyse fonctionnelle.</p>
     <p>J'ai travaillé sur des projets dans les secteurs de la banque, de l'assurance et de la santé, en contribuant au développement d'applications, à la gestion d'incidents, à l'amélioration des performances et à la fiabilisation des systèmes. J'évolue principalement sur des environnements Java, Angular, SQL et Oracle, avec une forte appétence pour le travail en équipe et les méthodes Agile.</p>
   </div>
@@ -185,12 +243,12 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
   <div class="section-label">Compétences</div>
   <h2 class="section-title">Stack Technique</h2>
   <div class="skills-grid">
-    <div class="skill-card"><div class="skill-category">Langages</div><div class="skill-name">Programmation</div><div class="skill-tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">PL/SQL</span></div></div>
-    <div class="skill-card"><div class="skill-category">Interface</div><div class="skill-name">Frontend</div><div class="skill-tags"><span class="tag">Angular</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div></div>
-    <div class="skill-card"><div class="skill-category">Serveur</div><div class="skill-name">Backend</div><div class="skill-tags"><span class="tag">Java EE / Jakarta EE</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">JUnit</span></div></div>
-    <div class="skill-card"><div class="skill-category">Données</div><div class="skill-name">Bases de données</div><div class="skill-tags"><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Hibernate</span><span class="tag">Power BI</span></div></div>
-    <div class="skill-card"><div class="skill-category">Production</div><div class="skill-name">Run &amp; Supervision</div><div class="skill-tags"><span class="tag">Control-M</span><span class="tag">ServiceNow</span><span class="tag">Dynatrace</span><span class="tag">SoapUI</span></div></div>
-    <div class="skill-card"><div class="skill-category">Workflow</div><div class="skill-name">Outils &amp; Méthodes</div><div class="skill-tags"><span class="tag">Agile / Scrum</span><span class="tag">TDD</span><span class="tag">Git / GitLab</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">JIRA</span></div></div>
+    <div class="skill-card reveal"><div class="skill-category">Langages</div><div class="skill-name">Programmation</div><div class="skill-tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">PL/SQL</span></div></div>
+    <div class="skill-card reveal"><div class="skill-category">Interface</div><div class="skill-name">Frontend</div><div class="skill-tags"><span class="tag">Angular</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div></div>
+    <div class="skill-card reveal"><div class="skill-category">Serveur</div><div class="skill-name">Backend</div><div class="skill-tags"><span class="tag">Java EE / Jakarta EE</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">JUnit</span></div></div>
+    <div class="skill-card reveal"><div class="skill-category">Données</div><div class="skill-name">Bases de données</div><div class="skill-tags"><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Hibernate</span><span class="tag">Power BI</span></div></div>
+    <div class="skill-card reveal"><div class="skill-category">Production</div><div class="skill-name">Run &amp; Supervision</div><div class="skill-tags"><span class="tag">Control-M</span><span class="tag">ServiceNow</span><span class="tag">Dynatrace</span><span class="tag">SoapUI</span></div></div>
+    <div class="skill-card reveal"><div class="skill-category">Workflow</div><div class="skill-name">Outils &amp; Méthodes</div><div class="skill-tags"><span class="tag">Agile / Scrum</span><span class="tag">TDD</span><span class="tag">Git / GitLab</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">JIRA</span></div></div>
   </div>
 </section>
 
@@ -203,7 +261,7 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-date">Sept 2023 — Présent</div>
-      <div class="timeline-company">BNP Paribas Cardif</div>
+      <div class="company-head"><img class="company-logo" src="logo/logo-bnp-paribas-cardif.png" alt="Logo BNP Paribas Cardif" width="400" height="88" loading="lazy" decoding="async"><div class="timeline-company">BNP Paribas Cardif</div></div>
       <div class="timeline-role">Ingénieur en informatique · <em>Paris</em></div>
       <ul class="timeline-tasks">
         <li>Conception technico-fonctionnelle : rédaction des cas d'utilisation (règles de gestion, signatures de web services).</li>
@@ -218,7 +276,7 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-date">Avr 2023 — Août 2023</div>
-      <div class="timeline-company">Softway Medical</div>
+      <div class="company-head"><img class="company-logo" src="logo/logo-softway-medical.png" alt="Logo Softway Medical" width="400" height="96" loading="lazy" decoding="async"><div class="timeline-company">Softway Medical</div></div>
       <div class="timeline-role">Développeur Full Stack Java JEE (stage) · <em>Fuveau</em></div>
       <ul class="timeline-tasks">
         <li>Développement de User Stories dans un environnement Agile/Scrum, avec une expérience de Scrum Master au sein de l'équipe.</li>
@@ -229,7 +287,7 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-date">Août 2022 — Oct 2022</div>
-      <div class="timeline-company">Apps42</div>
+      <div class="company-head"><span class="logo-badge" aria-hidden="true">A42</span><div class="timeline-company">Apps42</div></div>
       <div class="timeline-role">Ingénieur Assistant en Conception (stage) · <em>Marseille</em></div>
       <ul class="timeline-tasks">
         <li>Préparation, structuration et intégration de données dans la base d'une application mobile.</li>
@@ -244,24 +302,30 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
 <section id="projects" style="padding-bottom:2rem">
   <div class="section-label">GitHub</div>
   <h2 class="section-title">Projets</h2>
+  <div class="project-filters" role="group" aria-label="Filtrer les projets par langage">
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tous</button>
+    <button type="button" class="filter-btn" data-filter="java" aria-pressed="false">Java</button>
+    <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+    <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+  </div>
 
   <div class="projects-grid">
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">⌘</span><a href="https://github.com/aidaouimo/data-processing-api" target="_blank" rel="noopener noreferrer" class="project-link-btn">↗ Voir</a></div>
+    <article class="project-card reveal" data-lang="java">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">⌘</span><a href="https://github.com/aidaouimo/data-processing-api" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Voir Data Processing API sur GitHub">↗ Voir</a></div>
       <div class="project-lang"><span class="lang-dot" style="background:#f89820"></span>Java · 2026</div>
       <h3 class="project-name">Data Processing API</h3>
       <p class="project-desc">API REST modulaire en Spring Boot 3 pour le traitement de données par pipeline. Steps chaînés (validation → normalisation → enrichissement), traitement asynchrone par batch, migrations Flyway et Swagger UI.</p>
       <div class="skill-tags"><span class="tag">Spring Boot 3</span><span class="tag">PostgreSQL</span><span class="tag">REST API</span><span class="tag">Docker</span></div>
     </article>
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">⌕</span><a href="https://github.com/aidaouimo/mini-search-engine" target="_blank" rel="noopener noreferrer" class="project-link-btn">↗ Voir</a></div>
+    <article class="project-card reveal" data-lang="python">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">⌕</span><a href="https://github.com/aidaouimo/mini-search-engine" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Voir Mini Search Engine sur GitHub">↗ Voir</a></div>
       <div class="project-lang"><span class="lang-dot" style="background:#3572A5"></span>Python · 2024</div>
       <h3 class="project-name">Mini Search Engine</h3>
       <p class="project-desc">Moteur de recherche full-text : index inversé positionnel, stemmer Porter from scratch, classement TF-IDF &amp; BM25, requêtes booléennes et recherche de phrases. Stdlib uniquement.</p>
       <div class="skill-tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">NLP</span></div>
     </article>
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">▦</span><a href="https://github.com/aidaouimo/film-recommender" target="_blank" rel="noopener noreferrer" class="project-link-btn">↗ Voir</a></div>
+    <article class="project-card reveal" data-lang="python">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">▦</span><a href="https://github.com/aidaouimo/film-recommender" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Voir Film Recommendation Engine sur GitHub">↗ Voir</a></div>
       <div class="project-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</div>
       <h3 class="project-name">Film Recommendation Engine</h3>
       <p class="project-desc">Moteur de recommandation par filtrage collaboratif (user-based &amp; item-based). Similarité cosinus et Pearson, évaluation RMSE/MAE/NDCG@K, validation croisée K-fold sur MovieLens.</p>
@@ -272,36 +336,36 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
   <div class="projects-separator">Projets académiques &amp; personnels</div>
 
   <div class="projects-grid">
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">▣</span><a href="https://github.com/aidaouimo/application-web-comme-IMDB" target="_blank" rel="noopener noreferrer" class="project-link-btn">↗ Voir</a></div>
+    <article class="project-card reveal" data-lang="javascript">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">▣</span><a href="https://github.com/aidaouimo/application-web-comme-IMDB" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Voir Application Web IMDB sur GitHub">↗ Voir</a></div>
       <div class="project-lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript · 2022</div>
       <h3 class="project-name">Application Web IMDB</h3>
       <p class="project-desc">Application web collaborative de gestion de films, inspirée d'IMDB. CRUD complet : ajout, modification, suppression et consultation.</p>
       <div class="skill-tags"><span class="tag">JavaScript</span><span class="tag">Full Stack</span><span class="tag">REST API</span></div>
     </article>
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">▤</span></div>
+    <article class="project-card reveal" data-lang="java">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">▤</span></div>
       <div class="project-lang"><span class="lang-dot" style="background:#f89820"></span>Java · 2022</div>
       <h3 class="project-name">Simulateur d'automate cellulaire</h3>
       <p class="project-desc">Proto-simulateur conçu avec les patrons de conception et les principes SOLID.</p>
       <div class="skill-tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">Gradle</span><span class="tag">GitLab</span></div>
     </article>
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">▥</span></div>
+    <article class="project-card reveal" data-lang="javascript">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">▥</span></div>
       <div class="project-lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript · 2022</div>
       <h3 class="project-name">StudentOpp</h3>
       <p class="project-desc">Site web d'annonces de stages, emplois et jobs étudiants destiné aux étudiants.</p>
       <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span><span class="tag">GitHub</span></div>
     </article>
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">▧</span></div>
+    <article class="project-card reveal" data-lang="java">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">▧</span></div>
       <div class="project-lang"><span class="lang-dot" style="background:#f89820"></span>Java · 2022</div>
       <h3 class="project-name">Application de recettes de cuisine</h3>
       <p class="project-desc">Application de recettes de cuisine connectée à l'API Spoonacular.</p>
       <div class="skill-tags"><span class="tag">Java</span><span class="tag">API REST</span><span class="tag">JUnit</span><span class="tag">GitLab</span></div>
     </article>
-    <article class="project-card">
-      <div class="project-header"><span class="project-icon">▨</span></div>
+    <article class="project-card reveal" data-lang="python">
+      <div class="project-header"><span class="project-icon" aria-hidden="true">▨</span></div>
       <div class="project-lang"><span class="lang-dot" style="background:#3572A5"></span>Python · 2021</div>
       <h3 class="project-name">Analyse de données</h3>
       <p class="project-desc">Scripts Python d'analyse et de traitement de données, avec requêtes SQL/PL-SQL et gestion de bases Oracle &amp; MongoDB.</p>
@@ -320,9 +384,9 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
   <div class="section-label">Formation</div>
   <h2 class="section-title">Éducation</h2>
   <div class="edu-grid">
-    <div class="edu-card"><div class="edu-year">2023 — 2026</div><div class="edu-school">ESIEE Paris / Université Gustave Eiffel</div><div class="edu-degree">Ingénieur en informatique, en apprentissage</div></div>
-    <div class="edu-card"><div class="edu-year">2020 — 2023</div><div class="edu-school">Aix-Marseille Université</div><div class="edu-degree">Licence Informatique · Délégué de promotion 20/23 · Option S6 : Intelligence Artificielle et Théorie des Jeux</div></div>
-    <div class="edu-card"><div class="edu-year">2019 — 2020</div><div class="edu-school">Baccalauréat Scientifique</div><div class="edu-degree">Mention Très Bien</div></div>
+    <div class="edu-card reveal"><div class="edu-logos"><img class="edu-logo" src="logo/logo-esiee-paris.png" alt="Logo ESIEE Paris" width="400" height="190" loading="lazy" decoding="async"><img class="edu-logo" src="logo/logo-universite-gustave-eiffel.png" alt="Logo Université Gustave Eiffel" width="400" height="66" loading="lazy" decoding="async"></div><div class="edu-year">2023 — 2026</div><div class="edu-school">ESIEE Paris / Université Gustave Eiffel</div><div class="edu-degree">Ingénieur en informatique, en apprentissage</div></div>
+    <div class="edu-card reveal"><div class="edu-logos"><img class="edu-logo" src="logo/logo-aix-marseille-universite.png" alt="Logo Aix-Marseille Université" width="400" height="137" loading="lazy" decoding="async"></div><div class="edu-year">2020 — 2023</div><div class="edu-school">Aix-Marseille Université</div><div class="edu-degree">Licence Informatique · Délégué de promotion 20/23 · Option S6 : Intelligence Artificielle et Théorie des Jeux</div></div>
+    <div class="edu-card reveal"><div class="edu-logos"><span class="logo-badge" aria-hidden="true">BAC</span></div><div class="edu-year">2019 — 2020</div><div class="edu-school">Baccalauréat Scientifique</div><div class="edu-degree">Mention Très Bien</div></div>
   </div>
 </section>
 
@@ -332,13 +396,14 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
   <div class="section-label">Fichiers</div>
   <h2 class="section-title">Documents</h2>
   <div class="docs-grid">
-    <button class="doc-card" data-doc="lettre">
-      <div class="doc-type">PDF · Recommandation</div>
+    <button type="button" class="doc-card reveal" data-doc="lettre" aria-label="Ouvrir la lettre de recommandation">
+      <img class="doc-logo" src="logo/logo-bnp-paribas-cardif.png" alt="Logo BNP Paribas Cardif" width="400" height="88" loading="lazy" decoding="async"><div class="doc-type">PDF · Recommandation</div>
       <div class="doc-name">Lettre de recommandation</div>
       <div class="doc-meta">AIDAOUI M. — BNP Paribas Cardif</div>
       <span class="doc-action">Ouvrir ↗</span>
     </button>
-    <button class="doc-card" data-doc="toeic">
+    <button type="button" class="doc-card reveal" data-doc="toeic" aria-label="Ouvrir le certificat TOEIC">
+      <img class="doc-logo" src="logo/logo%20toeic.svg" alt="Logo TOEIC" width="1292" height="359" loading="lazy" decoding="async">
       <div class="doc-type">PDF · Certification</div>
       <div class="doc-name">Certificat TOEIC</div>
       <div class="doc-meta">ETS Global — Score 815, niveau B2</div>
@@ -350,7 +415,7 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
       <div class="doc-modal-header">
         <span id="modalTitle" class="doc-modal-title"></span>
         <a id="docLink" href="#" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>
-        <button class="doc-modal-close" id="closeDoc" aria-label="Fermer">✕</button>
+        <button type="button" class="doc-modal-close" id="closeDoc" aria-label="Fermer">✕</button>
       </div>
       <iframe id="docFrame" class="doc-frame" title="Aperçu du document" src=""></iframe>
     </div>
@@ -363,13 +428,13 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
   <div class="section-label">Accréditations</div>
   <h2 class="section-title">Certifications</h2>
   <div class="certs-list">
-    <div class="cert-item">TOEIC — 815, Advanced B2</div>
-    <div class="cert-item">EF SET English Certificate (2023)</div>
-    <div class="cert-item">CISCO CCNA 1 &amp; 2 (2021)</div>
-    <div class="cert-item">PSC1 — Prévention et Secours Civiques (2021)</div>
-    <div class="cert-item">ICSI | CNSS — Certified Network Security Specialist (2020)</div>
-    <div class="cert-item">Google — Fondamentaux du marketing numérique (2020)</div>
-    <div class="cert-item">Certification Voltaire</div>
+    <div class="cert-item has-logo reveal"><img class="cert-logo" src="logo/logo%20toeic.svg" alt="Logo TOEIC" width="1292" height="359" loading="lazy" decoding="async"><span>TOEIC — 815, Advanced B2</span></div>
+    <div class="cert-item has-logo reveal"><img class="cert-logo" src="logo/logo-efset.png" alt="Logo EF" width="200" height="200" loading="lazy" decoding="async"><span>EF SET English Certificate (2023)</span></div>
+    <div class="cert-item has-logo reveal"><img class="cert-logo" src="logo/logo-cisco.png" alt="Logo Cisco" width="400" height="211" loading="lazy" decoding="async"><span>CISCO CCNA 1 &amp; 2 (2021)</span></div>
+    <div class="cert-item has-logo reveal"><span class="logo-badge psc1" aria-hidden="true">✚ PSC1</span><span>PSC1 — Prévention et Secours Civiques (2021)</span></div>
+    <div class="cert-item has-logo reveal"><img class="cert-logo" src="logo/logo-icsi.png" alt="Logo ICSI Certified Network Security Specialist" width="200" height="186" loading="lazy" decoding="async"><span>ICSI | CNSS — Certified Network Security Specialist (2020)</span></div>
+    <div class="cert-item has-logo reveal"><img class="cert-logo" src="logo/logo-google.png" alt="Logo Google" width="200" height="204" loading="lazy" decoding="async"><span>Google — Fondamentaux du marketing numérique (2020)</span></div>
+    <div class="cert-item has-logo reveal"><img class="cert-logo" src="logo/logo_voltaire.png" alt="Logo de la Certification Voltaire" width="199" height="200" loading="lazy" decoding="async"><span>Certification Voltaire</span></div>
   </div>
 </section>
 
@@ -380,19 +445,34 @@ footer{padding:1.5rem;flex-direction:column;text-align:center}.contact-section{p
   <h2 class="section-title">Travaillons<br>ensemble.</h2>
   <div class="contact-links">
     <a href="mailto:aidaoui31@gmail.com" class="contact-link">✉ aidaoui31@gmail.com</a>
+    <button type="button" class="contact-link" id="copyEmail" aria-label="Copier l'adresse e-mail aidaoui31@gmail.com">Copier l'e-mail</button>
     <a href="tel:+33767062082" class="contact-link">✆ +33 7 67 06 20 82</a>
     <a href="https://linkedin.com/in/mohamed-aidaoui" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
     <a href="https://github.com/aidaouimo" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub</a>
   </div>
+  <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
 </section>
+</main>
 
 <footer>
   <div>© 2026 Mohamed Aidaoui — Paris, France</div>
   <div>Ingénieur en informatique · BNP Paribas Cardif</div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="Retour en haut de la page">↑</button>
 
 <script>
 const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Barre de progression + retour en haut
+const progress = $('progress'), toTop = $('toTop');
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  toTop.classList.toggle('show', scrollY > 600);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
 // Curseur personnalisé (souris uniquement)
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -411,8 +491,50 @@ const burger = $('burger'), links = $('navLinks');
 burger.addEventListener('click', () => {
   const open = links.classList.toggle('open');
   burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
 });
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+// Navigation active
+const navMap = new Map([...links.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
+const navIO = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) {
+    navMap.forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+    const a = navMap.get(en.target.id);
+    if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); }
+  }
+}), { rootMargin: '-40% 0px -55% 0px' });
+navMap.forEach((_, id) => { const s = $(id); if (s) navIO.observe(s); });
+
+// Apparition douce (timeline + cartes) ; sans JS, le contenu reste visible
+const revealIO = new IntersectionObserver(es => es.forEach((en, i) => {
+  if (en.isIntersecting) { setTimeout(() => en.target.classList.add('visible'), reduced ? 0 : i * 80); revealIO.unobserve(en.target); }
+}), { threshold: .08 });
+document.querySelectorAll('.timeline-item,.reveal').forEach(el => revealIO.observe(el));
+
+// Filtre des projets
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  const f = btn.dataset.filter;
+  document.querySelectorAll('.project-card').forEach(card => {
+    const show = f === 'all' || card.dataset.lang === f;
+    card.hidden = !show;
+    if (show) card.classList.add('visible');
+  });
+}));
+
+// Copier l'e-mail
+$('copyEmail').addEventListener('click', async () => {
+  const feedback = $('copyFeedback');
+  try {
+    await navigator.clipboard.writeText('aidaoui31@gmail.com');
+    feedback.textContent = 'Adresse e-mail copiée ✓';
+  } catch {
+    feedback.textContent = 'Copie impossible ici : aidaoui31@gmail.com';
+  }
+  setTimeout(() => { feedback.textContent = ''; }, 3500);
+});
 
 // Visionneuse de documents
 const docs = {
@@ -424,9 +546,10 @@ let lastFocus = null;
 function openDoc(key) {
   const d = docs[key]; if (!d) return;
   lastFocus = document.activeElement;
+  const src = encodeURI(d.src);
   $('modalTitle').textContent = d.title;
-  $('docFrame').src = d.src;
-  $('docLink').href = d.src;
+  $('docFrame').src = src;
+  $('docLink').href = src;
   modal.classList.add('open');
   $('closeDoc').focus();
 }
@@ -439,13 +562,6 @@ document.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click',
 $('closeDoc').addEventListener('click', closeDoc);
 modal.addEventListener('click', e => { if (e.target === modal) closeDoc(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeDoc(); });
-
-// Apparition de la timeline
-const items = document.querySelectorAll('.timeline-item');
-const io = new IntersectionObserver(es => es.forEach((en, i) => {
-  if (en.isIntersecting) { setTimeout(() => en.target.classList.add('visible'), i * 150); io.unobserve(en.target); }
-}), { threshold: .1 });
-items.forEach(i => io.observe(i));
 </script>
 </body>
 </html>
